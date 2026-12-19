@@ -52,7 +52,7 @@ sudo python3 olcum/calistir.py --takim abra
 
 Notlar:
 - **Kartı HDMI kablosu takılıyken açmayın.** Denemelerimizde kart monitör takılıyken açıldığında TIDL başlamadı (`IPC: ERROR: Unable to create TX channels for CPU [c7x_2]`). Kök nedeni bilmiyoruz (2 başarısız, 1 başarılı açılış gözlendi). Doğru sıra: kartı monitörsüz açın, açıldıktan sonra HDMI'yi takın. `hdmi_baslat.sh` C7x kanalını denetler ve kanal yoksa bunu söyleyip çıkar.
-- Root olmadan çalıştırılırsa model ARM CPU'da çalışır (sonuçlar aynı, model ~12 kat yavaş). `degerlendir.sh` bunu `sonuc.json`'a `hizlandirici_kullanildi: 0` olarak yazar.
+- Root olmadan çalıştırılırsa model ARM CPU'da çalışır (sonuçlar aynı, model ~10 kat yavaş). `degerlendir.sh` bunu `sonuc.json`'a `hizlandirici_kullanildi: 0` olarak yazar.
 - Uygulamanın seçenekleri ve kayıt biçimi: [`src/README.md`](src/README.md).
 
 ## Model
@@ -95,12 +95,12 @@ Kartta canlı hatta (90 sn otonom kayıt, kamera 960×600, `src/kart_dwa_otonom.
 
 | | TIDL (C7x/MMA) | Yalnız CPU (ARM A53) |
 |---|---|---|
-| Model çıkarımı | ~123 ms/kare | ~1.500 ms/kare |
+| Model çıkarımı | ~123 ms/kare | ~1.040 ms/kare |
 | Ön işleme | ~22 ms | ~22 ms |
 | Karar hızı (model + harita + DWA, paralel hat) | ~6,7 karar/sn | < 1 karar/sn |
 | Kameradan karara gecikme | ort. ~230 ms, p95 ~280 ms | — |
 
-Hızlandırıcı, model çıkarımını yaklaşık 12 kat hızlandırır. 16 bit derleme sayesinde doğruluk kaybı çok küçüktür (float modelle sınıf haritası uyuşması %99,73).
+Aynı kartta, aynı 10 görüntüde `src/degerlendir.py` ile ölçüm (kartın başka iş yapmadığı durumda): model çıkarımı TIDL ile ort. 101 ms, yalnız CPU (`--cpu`) ile ort. 1.043 ms. Hızlandırıcı model çıkarımını yaklaşık 10 kat hızlandırır. Canlı hatta model süresi biraz daha uzundur (~123 ms), çünkü kamera, harita ve çizim aynı anda çalışır. 16 bit derleme sayesinde doğruluk kaybı çok küçüktür (float modelle sınıf haritası uyuşması %99,73).
 
 ## Demo videosu
 
