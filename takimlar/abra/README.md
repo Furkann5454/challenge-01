@@ -90,13 +90,17 @@ Notlar:
 
 ## Sonuçlar
 
-Kart üzerindeki test sonuçları, nihai test setiyle `olcum/calistir.py` çalıştırıldıktan sonra `sonuc.json` dosyasından aktarılacak.
+T3 Gemstone O1 üzerinde `olcum/calistir.py --takim abra` ile 197 kareyi çevrimdışı değerlendirdik. Model TIDL hızlandırıcısında çalıştı.
 
-| | Değer |
-|---|---|
-| mIoU | ölçüm bekleniyor |
-| FPS | ölçüm bekleniyor |
-| Gecikme ortalama / p95 (ms) | ölçüm bekleniyor |
+| Ölçüt | Değer |
+|---|---:|
+| mIoU (6 sınıf) | %79,85 |
+| Piksel doğruluğu | %95,65 |
+| FPS | 8,88 |
+| Ortalama gecikme | 112,60 ms |
+| p95 gecikme | 115,27 ms |
+
+Süreler ön işleme ve model çıkarımını kapsar. İlk üç kare ısınma için süre hesabından çıkarıldı. Doğruluk hesabında 197 karenin tamamı kullanıldı. Kaldırım kenarı ve basamak sınıfı %39,10 IoU ile en düşük sonucu verdi. Test maskeleri v04 ön etiketlerinden türetildiği için sonuçlar bağımsız bir saha doğrulaması olarak yorumlanmamalıdır.
 
 Eğitim bilgisayarında (PyTorch, float) doğrulama bölümünün tamamında (2.258 kare) ölçülen başarım: mIoU **0,729**, piksel doğruluğu %92,0. Kampüs kareleri: mIoU 0,788. Sınıf başına IoU: yaya zemini 0,846 · araç yolu 0,847 · doğal zemin 0,772 · su/çamur 0,730 · kaldırım kenarı/basamak 0,331 · çukur 0,505 · engel 0,900 · gökyüzü 0,898 ([`training/sonuclar_v04/degerlendirme.json`](training/sonuclar_v04/degerlendirme.json)).
 
