@@ -1,4 +1,4 @@
-# ESKİ SÜRÜM (ZeminGozu_Veriseti, v1): GOOSE cobble ve RTK roadPaved = araç yolu. Güncel eşleme siniflar.py içinde.
+# ESKİ SÜRÜM (Engelsiz Rota veri seti, v1): GOOSE cobble ve RTK roadPaved = araç yolu. Güncel eşleme siniflar.py içinde.
 """Ortak sınıf şeması (v3, 8 sınıf) ve her kaynak veri setinden bu şemaya eşleme tabloları.
 
   0 yaya_zemini  1 arac_yolu  2 dogal_zemin  3 su_camur  4 kaldirim_kenari_basamak

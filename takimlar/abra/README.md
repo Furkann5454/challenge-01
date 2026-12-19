@@ -1,6 +1,6 @@
 # Engelsiz Rota | ABRA Gem
 
-Engelsiz Rota, görme engelli bireylerin kaldırımda yürürken önlerindeki engelleri fark etmelerine yardımcı olmak için geliştirdiğimiz bir prototip. T3 Gemstone O1 üzerinde çalışan Zemin Gözü v04 modeli, kamera görüntüsünden zemin türlerini ve göreli derinliği tahmin ediyor. Sistem bu bilgileri kullanarak anlık yön önerisini ekranda gösteriyor.
+Engelsiz Rota, görme engelli bireylerin kaldırımda yürürken önlerindeki engelleri fark etmelerine yardımcı olmak için geliştirdiğimiz bir prototip. T3 Gemstone O1 üzerinde çalışan v04 modelimiz, kamera görüntüsünden zemin türlerini ve göreli derinliği tahmin ediyor. Sistem bu bilgileri kullanarak anlık yön önerisini ekranda gösteriyor.
 
 ## Problem ve kullanım senaryosu
 
@@ -66,7 +66,7 @@ Notlar:
 
 ## Model
 
-- **Mimari:** Zemin Gözü: MobileNetV2 omurga (ImageNet ön eğitimli) + FPN + iki baş (8 sınıflı segmentasyon, göreli ters derinlik). 2,27 M parametre, giriş 512×320 RGB. TIDL uyumu için yalnızca Conv, ReLU, Add, 2'nin katı Resize ve ArgMax kullanılır (ReLU6 yerine ReLU).
+- **Mimari:** Engelsiz Rota v04, ImageNet üzerinde önceden eğitilmiş bir MobileNetV2 omurgası ve FPN kullanır. Modelin iki çıkışından biri 8 sınıflı segmentasyon, diğeri göreli ters derinlik tahmini üretir. 2,27 M parametre, giriş 512×320 RGB. TIDL uyumu için yalnızca Conv, ReLU, Add, 2'nin katı Resize ve ArgMax kullanılır (ReLU6 yerine ReLU).
 - **Model biçimi:** ONNX (opset 11) + TIDL derlemesi (16 bit).
 - **Model dosyaları:** [`model/model_v04.onnx`](model/model_v04.onnx) (8,7 MB), TIDL derlemesi [`model/artifacts/`](model/artifacts/) (6,3 MB), girdi/çıktı tanımı [`model/model_bilgisi.json`](model/model_bilgisi.json). Repo dışında dosya yok.
 - **Görev türü:** Anlamsal segmentasyon (8 zemin sınıfı) + göreli monoküler derinlik. Derinlik çıktısı 2B haritada kullanılır; test setinde derinlik etiketi olmadığı için değerlendirme segmentasyon üzerinden yapılır.

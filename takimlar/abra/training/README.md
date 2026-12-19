@@ -27,7 +27,7 @@ Veri seti kökü: `lists/{train,val}.txt`, `images/{train,val}/*.jpg`, `masks/{t
 
 ```bash
 cd training/egitim
-# ayarlar.json içindeki veri_koku veri setinin yoludur (varsayılan: bu klasördeki ZeminGozu_Veriseti_4)
+# ayarlar.json içindeki veri_koku alanını Engelsiz Rota veri setinin bulunduğu klasöre göre ayarlayın.
 python egit.py --ad deneme --deneme          # 1 epoch'luk kısa hata kontrolü
 python egit.py --ad tam_v1_4                 # tam eğitim (~45 dk, 80 epoch)
 python degerlendir.py --model kosular/tam_v1_4/en_iyi.pt
@@ -42,7 +42,7 @@ TI edgeai-tidl-tools 11_00_06_00 (AM67A / J722S, SDK 11.0) PC'de kurulur (`tidl_
 
 ```bash
 cd training/tidl_derleme
-export VERI_KOKU=/yol/ZeminGozu_Veriseti_4            # kalibrasyon görüntüleri buradan alınır (kalibrasyon_listesi.txt)
+export VERI_KOKU=/yol/veri_seti            # kalibrasyon görüntüleri buradan alınır (kalibrasyon_listesi.txt)
 python derle.py derle --bits 16 --cikti artifacts     # -> model/artifacts/ yerine konur
 python derle.py dogrula --cikti artifacts             # float ONNX ile TIDL emülasyonunu karşılaştırır
 ```

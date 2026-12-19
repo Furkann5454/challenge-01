@@ -1,6 +1,6 @@
-"""Zemin Gözü veri setini FiftyOne'a yükler (kalıcı veri seti: 'zemin_gozu').
+"""Engelsiz Rota veri setini FiftyOne’a kalıcı olarak yükler.
 
-Kullanım: .venv_fo/bin/python -I scripts/fiftyone_yukle.py <ZeminGozu_Veriseti> <onbellek_klasoru>
+Kullanım: .venv_fo/bin/python -I training/veri_hazirlama/fiftyone_yukle.py <veri_seti_klasoru> <onbellek_klasoru>
 Derinlik, görüntülemek için 8 bitlik ısı haritasına çevrilip önbellek klasörüne yazılır
 (0-255 = 0-20 m; 20 m'den uzak 255; 0 = geçersiz). Asıl veri setine dokunulmaz.
 """

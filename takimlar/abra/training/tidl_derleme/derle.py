@@ -1,4 +1,4 @@
-"""Zemin Gözü modelini TIDL (AM67A / J722S, SDK 11.0) için derler ve laptopta emülasyonla doğrular.
+"""Engelsiz Rota modelini TIDL (AM67A / J722S, SDK 11.0) için derler ve laptopta emülasyonla doğrular.
 
 Kullanım (training/tidl_derleme klasöründen; tidl_tools/ bu klasörde ya da TIDL_TOOLS_PATH ile):
   python derle.py derle   --bits 16 [--cikti artifacts] [--16bit-katman ad1,ad2]

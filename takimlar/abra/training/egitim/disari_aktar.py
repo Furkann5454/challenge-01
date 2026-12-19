@@ -1,6 +1,6 @@
 """Eğitilmiş modeli kart için ONNX'e aktarır ve doğrular.
 
-Kullanım: python disari_aktar.py [--model kosular/tam_v1/en_iyi.pt] [--cikti ../kart_paketi/zemin_gozu.onnx]
+Örnek: python disari_aktar.py --model kosular/tam_v1_4/en_iyi.pt --cikti ../kart_paketi/model_v04.onnx
 
 ONNX girdisi : "girdi"  float32 [1,3,320,512], RGB, (piksel/255 - ortalama) / std ile normalize
 ONNX çıktıları: "sinif"  int64  [1,1,320,512], 0-7 sınıf numarası (argmax ağın içinde)

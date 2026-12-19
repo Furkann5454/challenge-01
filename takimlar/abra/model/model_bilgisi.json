@@ -48,7 +48,7 @@
     "ArgMax": 1
   },
   "onnx_kaynagi": "model/model_v04.onnx",
-  "ad": "ABRA · Zemin Gözü v04",
+  "ad": "ABRA Gem · Engelsiz Rota v04",
   "kaynak_sha256": "2f82243b2cf10a1ae495fa81e4cf79f8565cf0400498993efbd7713c6b066943",
   "degerlendirme": {
     "miou": 0.7288156840368288,
@@ -56,7 +56,7 @@
     "kampus_miou": 0.7875727267110992,
     "derinlik_absrel": 0.18891205253566892,
     "derinlik_delta1": 0.7446556367968146,
-    "kaynak": "training/sonuclar_v04/degerlendirme.json (ZeminGozu_Veriseti_4)"
+    "kaynak": "training/sonuclar_v04/degerlendirme.json (Engelsiz Rota veri seti, sürüm 4)"
   },
   "tidl": {
     "bit": 16,

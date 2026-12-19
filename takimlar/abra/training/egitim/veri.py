@@ -1,4 +1,4 @@
-"""Zemin Gözü veri yükleyici.
+"""Engelsiz Rota veri yükleyicisi.
 
 Liste satırı: <görüntü> <maske> <derinlik ya da ->  (yollar veri seti köküne göre)
 Maske: 0-7 sınıf, 255 belirsiz. Derinlik: uint16 PNG, metre = değer / 256, 0 = geçersiz.

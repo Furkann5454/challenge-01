@@ -51,7 +51,7 @@ class VideoGosterici(Gosterici):
         if arg.fps is None:
             arg.fps = round(self.video_fps)
         super().__init__(arg)
-        self.kok_pencere.title(f"Zemin Gözü — video testi: {self.video.name}")
+        self.kok_pencere.title(f"Engelsiz Rota — video testi: {self.video.name}")
         self.yazi = yazi_tipi(15)
         self.gecmis = collections.deque(maxlen=300)  # (zaman, rgb) geri adım için
         self.geri = 0  # dururken geçmişte kaç kare geride

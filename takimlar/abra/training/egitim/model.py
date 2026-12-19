@@ -1,4 +1,4 @@
-"""Zemin Gözü ağı: MobileNetV2 omurga + FPN + iki baş (segmentasyon, göreli ters derinlik).
+"""Engelsiz Rota ağı: MobileNetV2 omurga + FPN + iki baş (segmentasyon, göreli ters derinlik).
 
 TIDL uyumu için yalnızca Conv, BatchNorm (derlemede Conv'a katlanır), ReLU, Add ve
 2'nin katı Resize kullanılır. ReLU6, TIDL'de sorun çıkarmasın diye ReLU ile değiştirilir.

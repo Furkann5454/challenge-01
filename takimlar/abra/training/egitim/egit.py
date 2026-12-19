@@ -1,4 +1,4 @@
-"""Zemin Gözü eğitimi (aşama 1: insan etiketli veriyle denetimli eğitim).
+"""Engelsiz Rota modelinin eğitimi (aşama 1: insan etiketli veriyle denetimli eğitim).
 
 Kullanım:
   python egit.py --ad deneme1                 # tam eğitim

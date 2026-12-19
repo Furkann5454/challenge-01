@@ -1,6 +1,6 @@
 # Lisanslar ve atıflar
 
-Bu klasördeki görüntüler ve etiketler aşağıdaki açık veri setlerinden alınmıştır. Görüntüler küçültülmüş (en fazla 960 px genişlik), etiketler Zemin Gözü sınıf şemasına (8 sınıf: 0–7, 255) çevrilmiştir. Orijinal etiketler de `masks_kaynak/` içinde saklanmıştır. Bu bir **uyarlamadır**. Her kaynağın lisansı kendi parçası için geçerlidir.
+Bu klasördeki görüntüler ve etiketler aşağıdaki açık veri setlerinden alınmıştır. Görüntüler küçültülmüş (en fazla 960 px genişlik), etiketler Engelsiz Rota’nın sınıf şemasına (8 sınıf: 0–7, 255) çevrilmiştir. Orijinal etiketler de `masks_kaynak/` içinde saklanmıştır. Bu bir **uyarlamadır**. Her kaynağın lisansı kendi parçası için geçerlidir.
 
 | Kaynak | Lisans | Ne alındı | Bağlantı |
 |---|---|---|---|

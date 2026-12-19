@@ -84,7 +84,7 @@ class Gosterici:
             self._tahmin(Image.new("RGB", (PW, PH)))
 
         self.kok_pencere = tk.Tk()
-        self.kok_pencere.title(f"Zemin Gözü — model testi (epoch {kayit['epoch']}, {Path(arg.model).name})")
+        self.kok_pencere.title(f"Engelsiz Rota — model testi (epoch {kayit['epoch']}, {Path(arg.model).name})")
         self.kok_pencere.configure(bg="black")
         self.etiket = tk.Label(self.kok_pencere, bg="black")
         self.etiket.pack()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zemin Gözü veri setinin doğrulama (val) bölümünden yarışma test setini kurar (test-seti/).
+"""Engelsiz Rota veri setinin doğrulama (val) bölümünden yarışma test setini kurar (test-seti/).
 
 Test setine yalnızca doğrulama bölümündeki kareler girer; bu kareler eğitimde (lists/train.txt) hiç
 kullanılmadı. TIDL kalibrasyonunda kullanılan 12 kare (training/tidl_derleme/kalibrasyon_listesi.txt) de alınmaz. Train/val bölünmesi kaynak bazında sızıntısız yapıldı (oturum, sekans, yol kesiti;
@@ -17,7 +17,7 @@ Dedektör her yüzü yakalamaz: repoya koymadan önce kontak sayfalarına bakıp
 --cikar ile çıkarın ve betiği yeniden çalıştırın (seçim tohumla sabit, aynı kareler yeniden seçilir).
 
 Kullanım (veri setinin bulunduğu bilgisayarda, takim klasöründen):
-  python3 training/veri_hazirlama/test_seti_olustur.py --veri /yol/ZeminGozu_Veriseti_4
+  python3 training/veri_hazirlama/test_seti_olustur.py --veri /yol/veri_seti
   python3 training/veri_hazirlama/test_seti_olustur.py --veri ... --cikar sanpo_xxx,goose_yyy
 Gereken paketler: numpy, opencv-python (opencv-python-headless da olur).
 """
@@ -80,7 +80,7 @@ def kontak_yaz(kareler: list[tuple[str, np.ndarray]], klasor: Path, sayfa_boyu: 
 def main() -> int:
     takim = Path(__file__).resolve().parents[2]
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--veri", type=Path, required=True, help="ZeminGozu_Veriseti_4 kökü (lists/, images/, masks/)")
+    ap.add_argument("--veri", type=Path, required=True, help="Engelsiz Rota veri setinin kök klasörü (lists/, images/, masks/)")
     ap.add_argument("--cikti", type=Path, default=takim / "test-seti")
     ap.add_argument("--kaynaklar", type=Path, default=takim / "docs" / "test_seti_kaynaklari.csv")
     ap.add_argument("--kontak", type=Path, default=Path("test_seti_kontak"))
