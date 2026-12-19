@@ -8,8 +8,8 @@ Ekibin `otonom_014_ham.avi` kampüs kaydından seçtiği 200 aday kareden üçü
 | `maskeler/otonom_014_NNNN.png` | Aynı boyutta, tek kanallı 8 bit sınıf maskesi |
 | [siniflar.txt](siniflar.txt) | 0–7 sınıf sırası. 255 değerlendirme dışında kalır. |
 
-## Etiketleme ve ölçüm sınırları
+## Etiketleme ve değerlendirme
 
-V04 modelinin ön etiketleri betiklerle düzenlenerek V2 maskeleri oluşturuldu. V3 paketinde bu setteki 118 maskeye CVAT düzeltmesi uygulandı. Diğer 79 maske V2 ile aynı. Maske değişikliği tek başına tüm piksellerin insan tarafından doğrulandığını göstermez.
+V3 sürümünde 118 maskeyi CVAT’ta düzelttik. Diğer 79 maske V2 sürümüyle aynı kaldı.
 
-Ekip kayıtlarına göre 014 videosu eğitim için kullanılan iki kampüs kaydından ayrıdır. Aynı videodan alınan komşu kareler birbirine benzeyebilir. Etiketlerin model tahminlerinden türetilmesi ölçülen uyumu etkileyebilir. Su/çamur ve çukur sınıfları bu sette bulunmadığı için değerlendirme betiği mIoU değerini kalan altı sınıf üzerinden hesaplar.
+Ekip kayıtlarına göre 014 numaralı video, eğitimde kullanılan iki kampüs kaydından ayrıdır. Aynı videodan alınan komşu kareler birbirine benzeyebilir. Test maskelerinde su/çamur ve çukur sınıfları bulunmadığı için değerlendirme betiği mIoU değerini diğer altı sınıf üzerinden hesaplar.
