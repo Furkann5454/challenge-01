@@ -61,7 +61,7 @@ sudo python3 olcum/calistir.py --takim abra
 
 Notlar:
 - **Kartı HDMI kablosu takılıyken açmayın.** Denemelerimizde kart monitör takılıyken açıldığında TIDL başlamadı (`IPC: ERROR: Unable to create TX channels for CPU [c7x_2]`). Kök nedeni bilmiyoruz (2 başarısız, 1 başarılı açılış gözlendi). Doğru sıra: kartı monitörsüz açın, açıldıktan sonra HDMI'yi takın. `hdmi_baslat.sh` C7x kanalını denetler ve kanal yoksa bunu söyleyip çıkar.
-- Root olmadan çalıştırılırsa model ARM CPU'da çalışır (sonuçlar aynı, model ~10 kat yavaş). `degerlendir.sh` bunu `sonuc.json`'a `hizlandirici_kullanildi: 0` olarak yazar.
+- Kartta TIDL hızlandırıcısını kullanmak için değerlendirmeyi `sudo` ile başlatın. `sonuc.json` içindeki `ek_metrikler.hizlandirici_kullanildi` değeri TIDL kullanıldığında `1`, yalnızca CPU kullanıldığında `0` olur.
 - Uygulamanın seçenekleri ve kayıt biçimi: [`src/README.md`](src/README.md).
 
 ## Model
@@ -99,6 +99,8 @@ T3 Gemstone O1 üzerinde `olcum/calistir.py --takim abra` ile 197 kareyi çevrim
 | FPS | 8,88 |
 | Ortalama gecikme | 112,60 ms |
 | p95 gecikme | 115,27 ms |
+
+Aynı 197 karede mIoU değerleri birbirine çok yakındı. Bilgisayarın CPU’sunda %79,86, Gemstone O1’in TIDL hızlandırıcısında %79,85 ölçtük. Aradaki fark 0,01 yüzde puandı.
 
 Süreler ön işleme ve model çıkarımını kapsar. İlk üç kare ısınma için süre hesabından çıkarıldı. Doğruluk hesabında 197 karenin tamamı kullanıldı. Kaldırım kenarı ve basamak sınıfı %39,10 IoU ile en düşük sonucu verdi. Test maskeleri v04 ön etiketlerinden türetildiği için sonuçlar bağımsız bir saha doğrulaması olarak yorumlanmamalıdır.
 
