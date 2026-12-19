@@ -1,6 +1,6 @@
 # training/
 
-Modeli eğitmek, ONNX'e aktarmak ve TIDL hızlandırıcısı için derlemek için kullanılan betikler. Eğitim kartta değil, tek RTX 3090'lı bir bilgisayarda (Ubuntu, Python 3.10, PyTorch 2.5.1, CUDA 12.1) yapıldı. Eğitim verisi bu klasörde değil (3,8 GB ve kişisel veri içerebilir); niteliği ana README'nin "Model" başlığında.
+Modeli eğitmek, ONNX'e aktarmak ve TIDL hızlandırıcısı için derlemek için kullanılan betikler. Eğitim kartta değil, tek RTX 3090'lı bir bilgisayarda (Ubuntu, Python 3.10, PyTorch 2.5.1, CUDA 12.1) yapıldı. Eğitim verisi bu klasörde değil (kişisel veri içerebilir); niteliği ana README'nin "Model" başlığında.
 
 ```
 veri_hazirlama/     veri setini açık kaynaklardan kuran betikler (SANPO, GOOSE, RTK, DNIT) + kampüs kareleri,
@@ -48,14 +48,10 @@ python derle.py dogrula --cikti artifacts             # float ONNX ile TIDL emü
 ```
 
 Kalibrasyon için doğrulama bölümünden 12 kare kullanıldı (`kalibrasyon_listesi.txt`). Kişi ve plaka içerebildikleri için
-görüntüler repoda değil, adları listede. Bu kareler test setine alınmadı.
+görüntüler repoda değil, adları listede. Nihai test seti seçilirken bu kareler kapsam dışında tutulmalıdır.
 
 v04 sonucu: 124/124 düğüm C7x'te, float modelle sınıf haritası uyuşması %99,73, derinlik korelasyonu 0,9994 (`v04_derle.log`, `v04_dogrula.log`).
 
-## Test seti
+## Test verisinin kaynağı
 
-```bash
-python3 training/veri_hazirlama/test_seti_olustur.py --veri /yol/ZeminGozu_Veriseti_4
-```
-
-Doğrulama bölümünden kaynak başına sabit sayıda kare seçer (sabit tohum), train'de olmadığını denetler, yüz dedektörüyle eler, `test-seti/` ve `docs/test_seti_kaynaklari.csv` yazar. Repoya koymadan önce oluşan kontak sayfalarına bakılıp yüz ya da plaka görünen kareler `--cikar` ile çıkarılır.
+[014 test seti](../test-seti/README.md) için ekibin kamera kaydından kareler seçildi. Bu seçimde `test_seti_olustur.py` kullanılmadı. Bu betik, eğitim veri setinin doğrulama bölümünden örnek seçmek için hazırlanmıştır ve varsayılan ayarlarla takımın test klasörüne yazar.

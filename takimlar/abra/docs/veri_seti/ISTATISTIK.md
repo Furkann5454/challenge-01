@@ -6,40 +6,40 @@
 |---|---|---|---|---|
 | DNIT_CracksPotholes | CC BY 4.0 | 689 | 106 | yok |
 | GOOSE | CC BY-SA 4.0 | 3576 | 574 | yok |
-| KAMPUS | Ekip kaydı (proje lisansı MIT ile) | 73 | 20 | yok |
+| KAMPUS | Ekip kaydı (proje lisansı MIT ile) | 153 | 40 | yok |
 | RTK | CC BY 4.0 | 558 | 143 | yok |
 | SANPO | CC BY 4.0 | 5642 | 1395 | var |
-| **Toplam** | | **10538** | **2238** | |
+| **Toplam** | | **10618** | **2258** | |
 
 ## Sınıf dağılımı
 
-### Eğitim (train) (10538 görüntü)
+### Eğitim (train) (10618 görüntü)
 
 | No | Sınıf | Piksel payı (%) | Sınıfı içeren görüntü |
 |---|---|---|---|
-| 0 | yaya_zemini | 18.47 | 6570 |
-| 1 | arac_yolu | 13.23 | 5588 |
-| 2 | dogal_zemin | 11.46 | 6868 |
-| 3 | su_camur | 0.22 | 1162 |
-| 4 | kaldirim_kenari_basamak | 0.98 | 5141 |
-| 5 | cukur | 0.07 | 450 |
-| 6 | engel | 46.71 | 9285 |
-| 7 | gokyuzu_diger | 8.86 | 7137 |
-| 255 | belirsiz | 5.51 (toplam piksele göre) | – |
+| 0 | yaya_zemini | 18.42 | 6639 |
+| 1 | arac_yolu | 13.22 | 5658 |
+| 2 | dogal_zemin | 11.51 | 6948 |
+| 3 | su_camur | 0.21 | 1162 |
+| 4 | kaldirim_kenari_basamak | 1.00 | 5217 |
+| 5 | cukur | 0.06 | 450 |
+| 6 | engel | 46.57 | 9358 |
+| 7 | gokyuzu_diger | 9.00 | 7217 |
+| 255 | belirsiz | 5.53 (toplam piksele göre) | – |
 
-### Doğrulama (val) (2238 görüntü)
+### Doğrulama (val) (2258 görüntü)
 
 | No | Sınıf | Piksel payı (%) | Sınıfı içeren görüntü |
 |---|---|---|---|
-| 0 | yaya_zemini | 23.55 | 1615 |
-| 1 | arac_yolu | 11.52 | 1057 |
-| 2 | dogal_zemin | 10.85 | 1604 |
-| 3 | su_camur | 0.40 | 247 |
-| 4 | kaldirim_kenari_basamak | 1.11 | 1240 |
+| 0 | yaya_zemini | 23.43 | 1635 |
+| 1 | arac_yolu | 11.51 | 1077 |
+| 2 | dogal_zemin | 10.88 | 1624 |
+| 3 | su_camur | 0.39 | 247 |
+| 4 | kaldirim_kenari_basamak | 1.13 | 1260 |
 | 5 | cukur | 0.21 | 115 |
-| 6 | engel | 44.96 | 1987 |
-| 7 | gokyuzu_diger | 7.40 | 1570 |
-| 255 | belirsiz | 3.99 (toplam piksele göre) | – |
+| 6 | engel | 44.84 | 2007 |
+| 7 | gokyuzu_diger | 7.61 | 1590 |
+| 255 | belirsiz | 3.95 (toplam piksele göre) | – |
 
 ### Kaynak: DNIT_CracksPotholes (795 görüntü)
 
@@ -69,19 +69,19 @@
 | 7 | gokyuzu_diger | 11.69 | 3885 |
 | 255 | belirsiz | 2.60 (toplam piksele göre) | – |
 
-### Kaynak: KAMPUS (93 görüntü)
+### Kaynak: KAMPUS (193 görüntü)
 
 | No | Sınıf | Piksel payı (%) | Sınıfı içeren görüntü |
 |---|---|---|---|
-| 0 | yaya_zemini | 30.72 | 93 |
-| 1 | arac_yolu | 0.00 | 0 |
-| 2 | dogal_zemin | 8.38 | 84 |
-| 3 | su_camur | 0.08 | 13 |
-| 4 | kaldirim_kenari_basamak | 2.97 | 89 |
+| 0 | yaya_zemini | 21.43 | 182 |
+| 1 | arac_yolu | 5.89 | 90 |
+| 2 | dogal_zemin | 12.17 | 184 |
+| 3 | su_camur | 0.04 | 13 |
+| 4 | kaldirim_kenari_basamak | 2.99 | 185 |
 | 5 | cukur | 0.00 | 0 |
-| 6 | engel | 55.28 | 93 |
-| 7 | gokyuzu_diger | 2.58 | 93 |
-| 255 | belirsiz | 0.15 (toplam piksele göre) | – |
+| 6 | engel | 43.70 | 186 |
+| 7 | gokyuzu_diger | 13.77 | 193 |
+| 255 | belirsiz | 3.41 (toplam piksele göre) | – |
 
 ### Kaynak: RTK (701 görüntü)
 
@@ -114,5 +114,5 @@
 ## Önerilen sınıf ağırlıkları (CrossEntropy için, medyan frekans dengeleme, 0.5–10 arası)
 
 ```python
-class_weights = [0.55, 0.77, 0.89, 10.00, 10.00, 10.00, 0.50, 1.15]  # 0..7
+class_weights = [0.56, 0.78, 0.89, 10.00, 10.00, 10.00, 0.50, 1.14]  # 0..7
 ```

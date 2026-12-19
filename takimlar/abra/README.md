@@ -1,15 +1,20 @@
-# ABRA: Zemin Gözü
+# Engelsiz Rota | ABRA Gem
 
-Kart üzerindeki tek bir modelle kameranın önündeki zemini piksel piksel sınıflandıran ve göreli derinliğini tahmin eden, bunu kartın IMU'suyla birleştirip 2B haritada güvenli yönü seçen uçta çalışan bir zemin okuma ve yön karar sistemi.
+Engelsiz Rota, görme engelli bireylerin kaldırımda yürürken önlerindeki engelleri fark etmelerine yardımcı olmak için geliştirdiğimiz bir prototip. T3 Gemstone O1 üzerinde çalışan Zemin Gözü v04 modeli, kamera görüntüsünden zemin türlerini ve göreli derinliği tahmin ediyor. Sistem bu bilgileri kullanarak anlık yön önerisini ekranda gösteriyor.
 
 ## Problem ve kullanım senaryosu
 
-Kaldırımda giden teslimat robotları ve tekerlekli sandalyeler için asıl tehlike önlerindeki 1–5 metrelik zemindir: kaldırım kenarı, basamak, çukur, su birikintisi, araç yolu ve engeller. ABRA, kameradan gelen her karede zemini 8 sınıfa ayırır, aynı modelin derinlik çıktısı ve kartın IMU'sundan gelen eğimle bir 2B kuş bakışı harita kurar ve DWA (Dynamic Window Approach) ile güvenli yönü seçer (`DUZ`, `HAFIF_SOL`, `DON_SAG`, `DUR` vb.).
+Kaldırımın ortasına bırakılmış bir sandalye, yürüyüş yolunu daraltabilir. Sandalyenin bir yanında araç yolu, diğer yanında çim varsa hangi tarafta yürünebilir alan kaldığını belirlemek gerekir. Engelsiz Rota bu soruya kameranın gördüğü yakın çevre için yanıt arıyor.
 
-Neden uçta (kart üzerinde):
+Model her pikseli sekiz sınıftan birine ayırıyor. Sistem bu sınıfları, göreli derinliği ve kartın IMU sensöründen aldığı eğim bilgisini birleştirerek kuş bakışı bir harita oluşturuyor. DWA (Dynamic Window Approach) algoritması olası hareketleri karşılaştırıyor. Arayüzde düz ilerleme, hafif sola yönelme veya durma gibi öneriler gösteriliyor.
+
+**Bir sonraki hedefimiz** bu önerileri “Hafif sağa yönelin” ve “Önünüzde engel var” gibi kısa sesli uyarılara dönüştürmek. Mevcut prototipte sesli yönlendirme yok. Sistemin görme engelli kullanıcılarla yürüyüş güvenliği henüz doğrulanmadı.
+
+### İşlemleri neden kartta yapıyoruz?
+
 - **Gecikme:** Karar kameradan ortalama ~230 ms sonra çıkıyor. Görüntüyü buluta gönderip yanıt beklemek, hareket eden bir araçta bu süreyi ağ koşullarına bağlı ve öngörülemez hâle getirir.
 - **Bağlantı:** Kaldırım, park ve kampüs gibi ortamlarda mobil bağlantı kesintili olabilir. Sistem internetsiz çalışır.
-- **Gizlilik:** Kamera sürekli insanların ve araçların bulunduğu ortamı görür. Görüntü karttan çıkmaz.
+- **Gizlilik:** Görüntü analizi kartta gerçekleşir. Yön önerisi üretmek için kamera görüntüsünü bir sunucuya göndermek gerekmez.
 - **Güç ve maliyet:** Model kartın C7x/MMA hızlandırıcısında çalışır. Ek bir hesaplama cihazı gerekmez.
 
 ## Donanım düzeneği
@@ -21,9 +26,9 @@ Neden uçta (kart üzerinde):
 | IMU | Kart üstü ICM-20948, SPI (`/dev/spidev0.3`) | Zemin eğimi (yerçekimi yönü), eğim limiti |
 | Kart LED'i | `/sys/class/leds` | Otonom kayıt durumu (yanıp sönüyor = kayıt sürüyor) |
 | Monitör (isteğe bağlı) | HDMI, `kmssink` ile masaüstü olmadan | Demo sırasında canlı panel |
-| Güç | Batarya ya da adaptör | Kart açılınca otonom kayıt servisi kendiliğinden başlar |
+| Güç | Harici batarya | Saha testinde kartın güç kaynağı |
 
-Kamera, kartla birlikte yerden robot ya da sandalye yüksekliğinde, öne ve hafif aşağı bakacak şekilde tutulur.
+Kamera, yürüyüş yolunu ve yakın zemini görecek şekilde öne ve hafif aşağı bakacak biçimde tutulur.
 
 ## Kurulum ve çalıştırma
 
@@ -62,7 +67,7 @@ Notlar:
 - **Model dosyaları:** [`model/model_v04.onnx`](model/model_v04.onnx) (8,7 MB), TIDL derlemesi [`model/artifacts/`](model/artifacts/) (6,3 MB), girdi/çıktı tanımı [`model/model_bilgisi.json`](model/model_bilgisi.json). Repo dışında dosya yok.
 - **Görev türü:** Anlamsal segmentasyon (8 zemin sınıfı) + göreli monoküler derinlik. Derinlik çıktısı 2B haritada kullanılır; test setinde derinlik etiketi olmadığı için değerlendirme segmentasyon üzerinden yapılır.
 - **Başarım metriği ve gerekçesi:** **mIoU** (sınıf başına kesişim/birleşim oranlarının ortalaması, 255 = yok sayılan pikseller hariç). Zemin sınıflarının piksel payları çok dengesiz (engel %45, çukur %0,2). Piksel doğruluğu büyük sınıflarca domine edilir ve çukur, su, kaldırım kenarı gibi küçük ama tehlikeli sınıfları kaçıran bir modeli iyi gösterir. mIoU her sınıfa eşit ağırlık verdiği için bu sınıfların başarısını doğrudan yansıtır. Piksel doğruluğu ve sınıf başına IoU `ek_metrikler` içinde ayrıca raporlanır.
-- **Eğitim verisi:** 5 kaynaktan 12.776 kare (train 10.538, val 2.238), tümü insan etiketli piksel maskeleri; 8 sınıf + 255 (belirsiz). Açık veri setlerinin kendi sınıfları bu 8 sınıfa eşlendi ([`docs/veri_seti/esleme_tablosu.md`](docs/veri_seti/esleme_tablosu.md)).
+- **Eğitim verisi:** Beş kaynaktan toplam 12.876 kare kullandık. Bunların 10.618’i eğitim, 2.258’i doğrulama için ayrıldı. Açık veri setlerinin etiketlerini [sekiz ortak sınıfa](docs/veri_seti/esleme_tablosu.md) eşledik. İki kampüs kaydından seçilen görüntülerde model ön etiketleri CVAT’ta gözden geçirildi. Belirsiz pikseller 255 ile gösterilir.
 
   | Kaynak | Kare | İçerik | Lisans |
   |---|---|---|---|
@@ -70,18 +75,18 @@ Notlar:
   | GOOSE | 4.150 | Arazi ve doğal zemin | CC BY-SA 4.0 |
   | RTK (Road Traversing Knowledge) | 701 | Asfalt, parke ve toprak yollar | CC BY 4.0 |
   | Cracks and Potholes in Road Images (DNIT) | 795 | Çukurlu yol yüzeyleri | CC BY 4.0 |
-  | Kampüs (takımın kendi kaydı) | 93 | Yarışma ortamına benzer kampüs yolları | MIT (bu repo) |
+  | Kampüs (takımın kendi kaydı) | 193 | Yarışma ortamına benzer kampüs yolları | MIT (bu repo) |
 
-  Sınıf dağılımı ve kaynak istatistikleri: [`docs/veri_seti/ISTATISTIK.md`](docs/veri_seti/ISTATISTIK.md), atıflar: [`docs/veri_seti/LISANSLAR.md`](docs/veri_seti/LISANSLAR.md). Veri seti 3,8 GB olduğu ve görüntülerde kişisel veri bulunabileceği için repoda değil; açık kaynaklardan `training/veri_hazirlama/` betikleriyle yeniden kurulabilir.
-- **Test verisi:** [`test-seti/`](test-seti/): veri setinin doğrulama (val) bölümünden seçilmiş kareler. Biçim: segmentasyon ([Test Seti Biçimleri](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/test-set-formats)): `goruntuler/*.jpg`, aynı boyutta tek kanallı 8 bit `maskeler/*.png` (0–7 sınıf, 255 yok say), `siniflar.txt`. Train/val bölünmesi kaynak bazında sızıntısız yapıldı (aynı oturum, sekans ya da yol kesiti iki bölüme birden girmez), test karelerinin hiçbiri eğitimde kullanılmadı. Kareler [`training/veri_hazirlama/test_seti_olustur.py`](training/veri_hazirlama/test_seti_olustur.py) ile sabit tohumla seçildi. Yüz dedektörüyle ve elle kontrol edilerek yüz ya da plaka görünen kareler çıkarıldı. Her karenin kaynağı ve lisansı: [`docs/test_seti_kaynaklari.csv`](docs/test_seti_kaynaklari.csv). Not: eğitimde en iyi epoch val mIoU'ya göre seçildiği için val bölümü model seçiminde dolaylı olarak kullanıldı. Bu yüzden ayrıca eğitim ve test setinde hiç bulunmayan yeni bir ortamda canlı çalışma demo videosunda gösterilir.
+  Sınıf dağılımı ve kaynak istatistikleri: [`docs/veri_seti/ISTATISTIK.md`](docs/veri_seti/ISTATISTIK.md), atıflar: [`docs/veri_seti/LISANSLAR.md`](docs/veri_seti/LISANSLAR.md).
+- **Test verisi:** [Test seti](test-seti/) için ekibin 014 numaralı kampüs kaydından [200 aday kare](docs/test_seti_adaylari.csv) seçildi. Görüntüler 960 × 600 piksel. Model ön etiketleri üzerinde insan incelemesi sürüyor. Nihai kare sayısı, kaynak kayıtlarıyla karşılaştırma ve kişisel veri kontrollerinden sonra belirlenecek.
 - **Eğitim süreci:** PyTorch 2.5.1, tek RTX 3090, 80 epoch (~45 dk), AdamW (lr 1e-3, ağırlık çürümesi 1e-4, 2 epoch ısınmadan sonra kosinüs azalma), batch 32. Kayıp: sınıf ağırlıklı çapraz entropi (su, kaldırım kenarı ve çukur ×10) + 0,5 × derinlik kaybı (yalnızca derinlik etiketi olan SANPO kareleri). Kampüs kareleri 10 kez tekrarlanır. Artırma: rastgele kırpma, yatay çevirme, renk oynatma. En iyi model 79. epoch. Betikler ve ayarlar: [`training/`](training/), eğitim günlüğü ve sınıf başına sonuçlar: [`training/sonuclar_v04/`](training/sonuclar_v04/).
-- **Hızlandırıcıya derleme:** TI edgeai-tidl-tools 11_00_06_00 (AM67A, SDK 11.0) ile PC'de derlendi: 16 bit tam sayı, doğrulama bölümünden 12 kalibrasyon görüntüsü (test setine alınmadı), 5 kalibrasyon tekrarı. Derlemeden sonra aynı görüntüler float ONNX modeli ve TIDL emülasyonundan geçirilip karşılaştırıldı: sınıf haritası uyuşması %99,73, derinlik korelasyonu 0,9994. Betik ve günlükler: [`training/tidl_derleme/`](training/tidl_derleme/).
+- **Hızlandırıcıya derleme:** TI edgeai-tidl-tools 11_00_06_00 (AM67A, SDK 11.0) ile PC'de derlendi: 16 bit tam sayı, doğrulama bölümünden 12 kalibrasyon görüntüsü, 5 kalibrasyon tekrarı. Derlemeden sonra aynı görüntüler float ONNX modeli ve TIDL emülasyonundan geçirilip karşılaştırıldı: sınıf haritası uyuşması %99,73, derinlik korelasyonu 0,9994. Betik ve günlükler: [`training/tidl_derleme/`](training/tidl_derleme/).
 - **Hızlandırıcıda / CPU'da çalışan kısım:** Modelin **124 düğümünün 124'ü** tek alt çizge olarak C7x/MMA hızlandırıcısında çalışır; CPU'da kalan model katmanı yoktur (`training/tidl_derleme/v04_derle.log`). ARM A53 çekirdeklerinde çalışanlar: kamera okuma, yeniden boyutlandırma ve normalizasyon (ön işleme, ~22 ms), IMU filtresi, 2B harita ve DWA (~60 ms), karar ağacı, panel çizimi ve video kaydı. Bu işler ayrı thread'lerde paralel yürür, karar çizimi beklemez.
 - **Hazır model kullanıldıysa:** Yalnızca omurga için torchvision'ın ImageNet ön eğitimli MobileNetV2 ağırlıkları (`MobileNet_V2_Weights.IMAGENET1K_V2`, BSD-3-Clause) başlangıç noktası olarak kullanıldı. Ağın tamamı (omurga dahil) kendi veri setimizle eğitildi.
 
 ## Sonuçlar
 
-`olcum/calistir.py` ile `test-seti/` üzerinde, referans ortamdaki kartta (TIDL, root) elde edilen sonuç (`sonuc.json`):
+Kart üzerindeki test sonuçları, nihai test setiyle `olcum/calistir.py` çalıştırıldıktan sonra `sonuc.json` dosyasından aktarılacak.
 
 | | Değer |
 |---|---|
@@ -89,7 +94,7 @@ Notlar:
 | FPS | ölçüm bekleniyor |
 | Gecikme ortalama / p95 (ms) | ölçüm bekleniyor |
 
-Eğitim bilgisayarında (PyTorch, float) doğrulama bölümünün tamamında (2.238 kare) ölçülen başarım: mIoU **0,729**, piksel doğruluğu %92,0. Kampüs kareleri: mIoU 0,788. Sınıf başına IoU: yaya zemini 0,846 · araç yolu 0,847 · doğal zemin 0,772 · su/çamur 0,730 · kaldırım kenarı/basamak 0,331 · çukur 0,505 · engel 0,900 · gökyüzü 0,898 ([`training/sonuclar_v04/degerlendirme.json`](training/sonuclar_v04/degerlendirme.json)).
+Eğitim bilgisayarında (PyTorch, float) doğrulama bölümünün tamamında (2.258 kare) ölçülen başarım: mIoU **0,729**, piksel doğruluğu %92,0. Kampüs kareleri: mIoU 0,788. Sınıf başına IoU: yaya zemini 0,846 · araç yolu 0,847 · doğal zemin 0,772 · su/çamur 0,730 · kaldırım kenarı/basamak 0,331 · çukur 0,505 · engel 0,900 · gökyüzü 0,898 ([`training/sonuclar_v04/degerlendirme.json`](training/sonuclar_v04/degerlendirme.json)).
 
 Kartta canlı hatta (90 sn otonom kayıt, kamera 960×600, `src/kart_dwa_otonom.py`) ölçülen süreler:
 
@@ -106,7 +111,7 @@ Aynı kartta, aynı 10 görüntüde `src/degerlendir.py` ile ölçüm (kartın b
 
 [Engelsiz Rota demo videosunu YouTube’da izle](https://youtu.be/ghsB0J6LktA)
 
-Videoda kartın kendi kaydettiği 4 panelli görüntü (kamera + rota, segmentasyon, 2B harita + DWA yayları, IMU/telemetri) ve aynı anların işlenmemiş kamera görüntüsü yan yana, kesintisiz ve kurgusuz gösterilir. Çekim, eğitim ve test setinde bulunmayan bir günde ve güzergâhta, kartın kendi kamerasıyla canlı yapıldı. Böylece test setinin başarımda avantaj yaratmadığı görülür. Videodaki görüntüyü üreten kod `src/kart_dwa_otonom.py`'dir.
+Videoda önce canlı kamera görüntüsünden yürünebilir alanların ve engellerin nasıl belirlendiğini, ardından kart üzerinde kaydettiğimiz kampüs testini gösteriyoruz. Sesli anlatım, ekranda görünen yön önerilerinin nasıl üretildiğini açıklıyor.
 
 ## Bu yarışmadaki katkı
 
@@ -114,11 +119,12 @@ Proje bu yarışma için geliştirilmiştir.
 
 ## Kullanılan yapay zekâ araçları
 
-- **Claude Code (Anthropic):** kart üzerindeki hattın hızlandırılması (paralel thread yapısı, vektörize DWA, video kodlama), TIDL derleme ve doğrulama betikleri, kartta hata ayıklama (kamera kopması, HDMI/TIDL açılış sorunu), değerlendirme betiği ve belgelerin yazımı.
+- **Claude (Anthropic) — Claude Code:** kart üzerindeki hattın hızlandırılması (paralel thread yapısı, vektörize DWA, video kodlama), TIDL derleme ve doğrulama betikleri, kartta hata ayıklama (kamera kopması, HDMI/TIDL açılış sorunu), değerlendirme betiği ve belgelerin yazımı.
+- **ChatGPT ve Codex (OpenAI):** README ve demo anlatımının hazırlanması, altyazı düzenleme, 014 kaydından aday kare seçimi, ön etiketlerin betiklerle düzeltilmesi ve görüntü–maske eşleşmelerinin kontrolü.
 
 ## Takım ve lisans
 
-- **Takım:** ABRA
+- **Takım:** ABRA Gem
 - **Takım Kaptanı:** MMIRZA07
 - **Üyeler:** MMIRZA07, Furkann5454, oguzhan-ozbay, sude-nur11, hanmehmet
 - **Danışman:** yok
