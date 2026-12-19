@@ -120,7 +120,7 @@ Proje bu yarışma için geliştirilmiştir.
 
 - **Takım:** ABRA
 - **Takım Kaptanı:** MMIRZA07
-- **Üyeler:** MMIRZA07, Furkann5454, oguzhan-ozbay, sude-nur11
+- **Üyeler:** MMIRZA07, Furkann5454, oguzhan-ozbay, sude-nur11, hanmehmet
 - **Danışman:** yok
 - **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
 - **Üçüncü taraf model, veri seti ve kütüphaneler:**
