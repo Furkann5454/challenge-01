@@ -30,6 +30,10 @@ Model her pikseli sekiz sınıftan birine ayırıyor. Sistem bu sınıfları, g�
 
 Kamera, yürüyüş yolunu ve yakın zemini görecek şekilde öne ve hafif aşağı bakacak biçimde tutulur.
 
+![Önde soldan sağa Arducam kamera, batarya ve T3 Gemstone O1 kartı. Arkada canlı yön önerisini gösteren monitör.](docs/duzenek.jpg)
+
+*Demo çekimindeki donanım düzeneği. Önde soldan sağa kamera, harici batarya ve kart yer alıyor.*
+
 ## Kurulum ve çalıştırma
 
 Referans ortam: T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) + t3-gem-o1-edgeai 11.0.
