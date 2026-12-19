@@ -1,6 +1,6 @@
 # Sınıf eşleme tablosu (v3, 8 sınıf)
 
-Kaynak kod: `veri_hazirlama/scripts/siniflar.py`. Orijinal etiketler `masks_kaynak/` klasöründe. Bir eşleme değiştirilirse maskeler yeniden indirme yapmadan bu klasörden üretilebilir.
+[Eşleme betiği](../../training/veri_hazirlama/siniflar.py) her kaynağın etiketlerini aşağıdaki sınıflara dönüştürür. `255` değerini belirsiz pikseller için kullanırız.
 
 | No | Sınıf | Tür |
 |---|---|---|
@@ -14,9 +14,12 @@ Kaynak kod: `veri_hazirlama/scripts/siniflar.py`. Orijinal etiketler `masks_kayn
 | 7 | gokyuzu_diger | – |
 | 255 | belirsiz | kayıpta ve metrikte yok sayılır |
 
-Kural: **engel** = yerden yükselen her şey (uzaklığı fark etmez, uzaklığı derinlik verir). **gokyuzu_diger** = gökyüzü.
+Yerden yükselen nesneler uzaklıklarına bakılmaksızın `engel` sınıfına girer. Uzaklık bilgisi için modelin derinlik çıktısını kullanırız.
 
-## SANPO (31 sınıf; `masks_kaynak` değeri = SANPO sınıf kimliği, bkz. `sanpo_labelmap.json`)
+## SANPO
+
+[31 kaynak sınıfın kimlikleri](sanpo_labelmap.json)
+
 | Hedef | Kaynak sınıflar |
 |---|---|
 | 0 yaya_zemini | sidewalk, paved trail, other walkable surface |
@@ -28,10 +31,13 @@ Kural: **engel** = yerden yükselen her şey (uzaklığı fark etmez, uzaklığ�
 | 7 gokyuzu_diger | sky |
 | 255 | unlabeled |
 
-## GOOSE (64 sınıf; `masks_kaynak` değeri = label_key, bkz. `goose_label_mapping.csv`)
+## GOOSE
+
+[64 kaynak sınıfın `label_key` değerleri](goose_label_mapping.csv)
+
 | Hedef | Kaynak sınıflar |
 |---|---|
-| 0 yaya_zemini | sidewalk, bikeway, cobble (Sürüm 2) |
+| 0 yaya_zemini | sidewalk, bikeway, cobble |
 | 1 arac_yolu | asphalt, pedestrian_crossing, road_marking |
 | 2 dogal_zemin | soil, gravel, low_grass, high_grass, moss, leaves |
 | 3 su_camur | water |
@@ -40,31 +46,38 @@ Kural: **engel** = yerden yükselen her şey (uzaklığı fark etmez, uzaklığ�
 | 7 gokyuzu_diger | sky |
 | 255 | undefined, snow, ego_vehicle, outlier |
 
-## RTK (13 sınıf; `masks_kaynak` değeri = codes.txt sırası)
+## RTK
+
+Kaynak etiketler `codes.txt` dosyasındaki 13 sınıfın sırasını izler.
+
 | Hedef | Kaynak sınıflar |
 |---|---|
-| 0 yaya_zemini | roadPaved (Sürüm 2) |
+| 0 yaya_zemini | roadPaved |
 | 1 arac_yolu | roadAsphalt, roadMarking, speedBump, catsEye, manholeCover, patchs, craks |
 | 2 dogal_zemin | roadUnpaved |
 | 3 su_camur | waterPuddle |
 | 5 cukur | pothole |
 | 255 | background (yol dışı etiketlenmemiş), stormDrain |
 
-## DNIT – Cracks and Potholes (`masks_kaynak` değeri = bit: 1 LANE, 2 CRACK, 4 POTHOLE)
+## DNIT – Cracks and Potholes
+
+Kaynak maskede LANE, CRACK ve POTHOLE için sırasıyla 1, 2 ve 4 bit değerleri kullanılır.
+
 | Hedef | Kaynak |
 |---|---|
 | 1 arac_yolu | LANE (içindeki CRACK dahil) |
 | 5 cukur | POTHOLE |
 | 255 | şerit dışı her şey |
 
-## Setler arası tutarlılık kararları
+## Kaynaklar arasındaki eşleme kararları
+
 | Konu | Karar |
 |---|---|
-| Ağaç ve bitki örtüsü | Her sette engel (GOOSE forest, tree_crown, scenery_vegetation, crops dahil) |
-| SANPO inaccessible surface | Engel. Gözle kontrol edildi: tabela köprüsü, tavan gibi yapılar. |
-| Çakıl, toprak, çim | Tek sınıf (dogal_zemin). RTK toprak yol da dahil. |
-| GOOSE cobble, RTK roadPaved | **Sürüm 2 (10.12.2026): yaya zemini.** Kural: taş/parke döşeli zemin = yaya, asfalt = araç (kampüs senaryosu). Sürüm 1'de araç yoluydu; kampüs parke yollarını araç yolu öğretiyordu. |
-| Bisiklet yolu | Yaya zemini (GOOSE bikeway; SANPO'da da bisiklet şeridi yaya zemini etiketli) |
-| Kar | GOOSE snow 255. SANPO'da ayrı sınıf yok: çim üstündeki kar terrain (2), kar yığını obstacle (6) olarak kalıyor. |
-| Rögar | RTK manholeCover (kapalı kapak) araç yolu. Hiçbir sette açık rögar etiketi yok. |
-| RTK ve DNIT yol dışı | 255 (etiketlenmemiş) |
+| Ağaç ve bitki örtüsü | GOOSE `forest`, `tree_crown`, `scenery_vegetation` ve `crops` etiketleri engel sınıfına girer. |
+| SANPO `inaccessible surface` | Tabela köprüsü ve tavan gibi yapılar engel sınıfına girer. |
+| Çakıl, toprak, çim | RTK toprak yolları dahil bu yüzeyler doğal zemin sınıfına girer. |
+| GOOSE `cobble` ve RTK `roadPaved` | Taş ve parke döşeli yüzeyleri yaya zemini, asfaltı araç yolu olarak eşledik. |
+| Bisiklet yolu | GOOSE `bikeway` ve SANPO bisiklet şeritlerini yaya zemini olarak eşledik. |
+| Kar | GOOSE `snow` için `255` kullandık. SANPO’da çim üzerindeki kar `terrain`, kar yığını `obstacle` etiketini korur. |
+| Rögar kapağı | RTK `manholeCover` araç yolu sınıfına girer. |
+| RTK ve DNIT yol dışı | Etiketsiz pikseller `255` değerini alır. |

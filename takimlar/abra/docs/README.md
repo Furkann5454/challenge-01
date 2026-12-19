@@ -1,10 +1,7 @@
-# docs/
+# Engelsiz Rota belgeleri
 
-```
-duzenek.jpg               donanım düzeneğinin fotoğrafı (README "Donanım düzeneği")
-test_seti_kaynaklari.csv  test-seti/ karelerinin veri setindeki adı, kaynağı ve lisansı
-veri_seti/                eğitim veri setinin belgeleri: lisanslar ve atıflar, istatistik, sınıflar,
-                          kaynak sınıflarından 8 sınıfa eşleme tablosu, sınıf ağırlıkları
-```
-
-Repoda kişisel veri ya da kişiyi tanımlayabilecek bilgi bulunmamalıdır (şartname md. 8); görüntülerdeki yüz, plaka gibi bilgiler anonimleştirilir.
+- [Donanım düzeneği](duzenek.jpg)
+- [Test karelerinin kaynağı ve maske bilgileri](test_seti_kaynaklari.csv)
+- [Eğitim ve doğrulama verilerinin dağılımı](veri_seti/ISTATISTIK.md)
+- [Kaynak etiketlerin sekiz sınıfa eşlenmesi](veri_seti/esleme_tablosu.md)
+- [Veri lisansları ve atıflar](veri_seti/LISANSLAR.md)

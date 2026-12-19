@@ -1,6 +1,4 @@
-# TIDL kalibrasyon görüntüleri (12): veri setinin doğrulama bölümünden, veri setindeki adlarıyla.
-# Görüntüler kişi ve plaka içerebildiği için repoda değil; veri seti kurulunca images/val/<ad>.jpg yolundan alınır.
-# test_seti_olustur.py bu kareleri test setine almaz.
+# Doğrulama bölümünden seçilen 12 kalibrasyon görüntüsü VERI_KOKU/images/val/<ad>.jpg yolundan okunur.
 dnit_1025908_RS_386_386RS169832_09280
 dnit_883216_RS_290_290RS150131_16811
 goose_2022-10-14_hohenbrunn_feldwege_waldwege__0073_1665756477987056722

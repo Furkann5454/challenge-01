@@ -1,4 +1,4 @@
-"""Çıktı veri setinin otomatik kontrolleri (PLAN.md, E bölümü).
+"""Hazırlanan veri setinin dosya, etiket ve bölüm tutarlılığını denetler.
 
 Kullanım: python kontrol.py <cikti> <goose_label_mapping.csv>
   K1 maskelerde yalnızca 0..N-1 ve 255

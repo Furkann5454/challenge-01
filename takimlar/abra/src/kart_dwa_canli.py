@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
-"""T3 Gemstone O1 canli kamera + IMU + TIDL (C7x) + 2B harita & DWA + MJPEG web paneli (hizli surum).
+"""T3 Gemstone O1 üzerinde canlı kamera ve yön önerisi panelini başlatır.
 
-Paralel hat (hat.py): kamera -> TIDL C7x -> IMU + 2B BEV + DWA -> cizim + JPEG -> web / MP4 kayit
-  - Arducam B0495 (/dev/video2, 960x600 YUYV)
-  - ICM-20948 IMU: gemstone-panel aciksa /api/karar-imu, kapaliysa dogrudan /dev/spidev0.3
-  - Canli web arayuzu: http://192.168.7.2:8095 (hedef yonu, seg/derinlik, canli MP4+CSV kayit)
-
-Ilk surumden farki: karar ve cizim ayri thread'lerde, DWA vektorize,
-paneller dogrudan 960x656'da (--yerlesim genis ile eski 1280x870).
-
-Kartta calistirma:
-  sudo /usr/bin/python3 takimlar/abra/src/kart_dwa_canli.py
-  sudo /usr/bin/python3 takimlar/abra/src/kart_dwa_canli.py --hdmi   # paneli monitorde de goster
+Varsayılan kamera /dev/video2 üzerinden 960x600 YUYV görüntü sağlar.
+Web paneli http://<kart-ip>:8095 adresinde açılır. --hdmi seçeneği
+monitör çıkışını etkinleştirir.
 """
 from __future__ import annotations
 

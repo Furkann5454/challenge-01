@@ -1,28 +1,13 @@
 #!/usr/bin/env python3
-"""T3 Gemstone O1 tam otonom batarya test kaydedici (hizli surum).
+"""T3 Gemstone O1 üzerinde kamera, yön önerisi ve telemetri kaydı alır.
 
-Kart bataryayla acildiginda (PC/SSH/internet olmadan) systemd tarafindan otomatik calistirilir:
-  1. Arducam'in USB'de hazir olmasini bekler (en fazla --bekle sn).
-  2. ICM-20948 IMU: gemstone-panel aciksa /api/karar-imu, kapaliysa dogrudan /dev/spidev0.3.
-  3. Paralel hat (hat.py): kamera -> C7x/MMA (TIDL, abra_v04) -> IMU + 2B harita + DWA -> cizim -> video.
-  4. --sure sn boyunca iki video + karar basina CSV + JSON ozet kaydeder, os.sync() yapar:
-       otonom_NNN_pano.avi  : 4 panel (kamera + AR rota | segmentasyon | 2B harita + DWA yaylari | telemetri)
-                              (--gorunum model: otonom_NNN_model.avi, tek goruntu model ciktisi + yon)
-       otonom_NNN_ham.avi   : ayni anlarin islenmemis kamera karesi (MJPG). Iki video kare kare ayni zamanlamada,
-                              kanit videosunda yan yana konur (--no-ham-kayit ile kapatilir).
-  5. Kartta LED varsa: kayit sirasinda yanip soner, bitince sabit yanar.
+Arducam kamerasının hazır olmasını bekler. IMU ölçümlerini gemstone-panel
+üzerinden veya doğrudan /dev/spidev0.3 aygıtından okur. Kayıt sırasında
+kartın durum LED'i yanıp söner.
 
-Ilk surumden farklar:
-  - Karar (DWA) cizim ve video kodlamayi beklemez; CSV her model ciktisi icin bir satir icerir.
-  - DWA vektorize (dwa_harita.py), paneller dogrudan 960x656'da ciziliyor (gorsel.py).
-  - Video duvar saatine gore yaziliyor: oynatma suresi gercek sureye esit.
-
-Ciktilar: <cikti-dir>/otonom_NNN_{pano.avi,ham.avi,ozet.json} + otonom_NNN.csv. MJPG AVI + 5 sn'de bir os.sync:
-guc kesilse de o ana kadarki kayit acilir.
-
-Kartta elle calistirma (repo kok dizininden):
-  sudo /usr/bin/python3 takimlar/abra/src/kart_dwa_otonom.py --sure 10
-  sudo /usr/bin/python3 takimlar/abra/src/kart_dwa_otonom.py --sure 90 --hdmi   # monitorde de goster
+Pano ve ham kamera görüntüleri eş zamanlı kaydedilir. --no-ham-kayit
+ham kaydı kapatır. Her karar için CSV satırı ve kayıt sonunda JSON özeti yazılır.
+Açılışta kayıt ve elle çalıştırma adımları src/README.md içinde yer alır.
 """
 from __future__ import annotations
 
@@ -80,7 +65,7 @@ def main():
     ap = argparse.ArgumentParser(description="Gemstone O1 Otonom TIDL + 2B Harita + DWA Kaydedici (hizli)")
     ap.add_argument("--sure", type=float, default=90.0, help="Kayit suresi (saniye)")
     ap.add_argument("--dev", default="/dev/video2", help="Tercih edilen kamera aygiti")
-    ap.add_argument("--model-dir", type=Path, default=None, help="Varsayilan: ./model (karta_yukle.sh), PC: ./abra_v04")
+    ap.add_argument("--model-dir", type=Path, default=None, help="Varsayılan model dizini takım klasöründeki model/ dizinidir.")
     ap.add_argument("--cikti-dir", type=Path, default=SCRIPT_DIR / "otonom")
     ap.add_argument("--bekle", type=float, default=30.0, help="Kamera bekleme suresi (sn)")
     ap.add_argument("--kamera-fps", type=float, default=30.0)

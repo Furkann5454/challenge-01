@@ -1,11 +1,10 @@
 # ESKİ SÜRÜM (Engelsiz Rota veri seti, v1): GOOSE cobble ve RTK roadPaved = araç yolu. Güncel eşleme siniflar.py içinde.
-"""Ortak sınıf şeması (v3, 8 sınıf) ve her kaynak veri setinden bu şemaya eşleme tabloları.
+"""Sekiz sınıflı şema için ilk eşleme tabloları.
 
   0 yaya_zemini  1 arac_yolu  2 dogal_zemin  3 su_camur  4 kaldirim_kenari_basamak
   5 cukur  6 engel  7 gokyuzu_diger  255 belirsiz
 
-Kurallar: engel = yerden yükselen her şey (uzaklığı fark etmez); gokyuzu_diger = gökyüzü.
-Ayrıntı ve gerekçeler: PLAN.md (B ve C bölümleri).
+Yerden yükselen nesneler engel sınıfına girer. Gökyüzü için gokyuzu_diger kullanılır.
 """
 import numpy as np
 
@@ -52,7 +51,7 @@ SANPO = {
 GOOSE = {
     # 0 yaya zemini
     "sidewalk": 0, "bikeway": 0,
-    # 1 araç yolu (cobble: GOOSE araçtan çekildi, parke büyük ölçüde yol; kullanıcı onayı 9.12.2026)
+    # 1 araç yolu (v1 eşlemesinde cobble dahil)
     "asphalt": 1, "cobble": 1, "pedestrian_crossing": 1, "road_marking": 1,
     # 2 doğal zemin (T3: çakıl dahil)
     "soil": 2, "gravel": 2, "low_grass": 2, "high_grass": 2, "moss": 2, "leaves": 2,
@@ -85,7 +84,7 @@ RTK = {
     "background": 255,  # T4: yol dışı etiketlenmemiş
     "roadAsphalt": 1, "roadPaved": 1, "roadMarking": 1, "speedBump": 1, "catsEye": 1,
     "manholeCover": 1, "patchs": 1, "craks": 1,
-    "roadUnpaved": 2,  # toprak yol: yüzey türü öncelikli (kullanıcı onayı 9.12.2026)
+    "roadUnpaved": 2,  # Toprak yollar doğal zemin sınıfına girer.
     "waterPuddle": 3,
     "pothole": 5,
     "stormDrain": 255,  # T6: tanımı belirsiz

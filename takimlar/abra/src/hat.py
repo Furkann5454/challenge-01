@@ -1,15 +1,7 @@
-"""Canli isleme hatti: kamera -> TIDL (C7x) -> IMU + 2B harita + DWA -> cizim -> video kodlama.
+"""Kamera, TIDL çıkarımı, DWA, çizim ve video kaydını ayrı iş parçacıklarında yürütür.
 
-Eski kart_dwa_otonom.py'de DWA, 4 panel cizimi ve MP4 kodlama ayni ana dongudeydi; bu yuzden bir karar
-~450 ms suruyordu (2.2 FPS) ve kararlar cizim bitene kadar bekliyordu. Burada her asama kendi thread'inde:
-
-  kamera  --(son kare)-->  cikarim  --(son sonuc)-->  plan  --(son karar)-->  cizim  --(kuyruk)-->  video
-  (V4L2)                   (C7x/MMA)                  (IMU+BEV+DWA,CSV)      (4 panel)            (mp4v)
-
-  - Plan thread'i yalnizca model hizina bagli: her model ciktisi icin karar uretilir ve CSV'ye yazilir.
-  - Cizim/kodlama yavas kalsa bile karar hizi dusmez; cizim her zaman en yeni karari cizer.
-  - Video kaydi duvar saatine gore yazilir: oynatma suresi gercek sureye esittir (hizlanmis video olmaz).
-  - OpenCV ve onnxruntime agir islerde GIL'i birakir; AM67A'nin 4 A53 cekirdegi ayni anda kullanilir.
+Planlayıcı her model çıktısı için karar üretir. Çizim en güncel kararı kullanır.
+Kayıt zamanlaması geçen süreye göre ayarlanır.
 """
 from __future__ import annotations
 
@@ -563,8 +555,7 @@ class VideoKaydedici:
     tekrar kareler kodlanmaz. "mp4v"/"h264": OpenCV VideoWriter (tekrarlar da kodlanir, kartta yavas).
 
     ham_yol verilirse ayni thread, her karenin modele giren ham kamera karesini de MJPG AVI'ye yazar.
-    Iki dosyaya ayni tekrar/atlama kararlariyla yazildigi icin kare sayilari ve zamanlari birebir aynidir:
-    kanit videosunda yan yana konunca kayma olmaz.
+    Iki dosyada da ayni kareler tekrarlanir veya atlanir, zamanlama korunur.
     """
 
     def __init__(self, yol: Path, fps: float, boyut: tuple[int, int], kodlayici: str = "mp4v",

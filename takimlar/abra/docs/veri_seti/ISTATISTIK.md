@@ -111,8 +111,6 @@
 | 7 | gokyuzu_diger | 7.80 | 4729 |
 | 255 | belirsiz | 0.66 (toplam piksele göre) | – |
 
-## Önerilen sınıf ağırlıkları (CrossEntropy için, medyan frekans dengeleme, 0.5–10 arası)
+## Sınıf ağırlıkları
 
-```python
-class_weights = [0.56, 0.78, 0.89, 10.00, 10.00, 10.00, 0.50, 1.14]  # 0..7
-```
+v04 eğitiminde kullanılan [sınıf ağırlıkları](class_weights.json), [eğitim ayarlarındaki](../../training/egitim/ayarlar.json) `sinif_agirliklari` alanında yer alır.

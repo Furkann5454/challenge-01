@@ -1,25 +1,17 @@
 #!/usr/bin/env python3
-"""Engelsiz Rota veri setinin doğrulama (val) bölümünden yarışma test setini kurar (test-seti/).
+"""Doğrulama bölümünden ayrı bir segmentasyon örneklemi oluşturur.
 
-Test setine yalnızca doğrulama bölümündeki kareler girer; bu kareler eğitimde (lists/train.txt) hiç
-kullanılmadı. TIDL kalibrasyonunda kullanılan 12 kare (training/tidl_derleme/kalibrasyon_listesi.txt) de alınmaz. Train/val bölünmesi kaynak bazında sızıntısız yapıldı (oturum, sekans, yol kesiti;
-RTK ve DNIT için rtk_dnit_val.json). Betik ayrıca her seçilen karenin train listesinde olmadığını denetler.
+Yarışma için 014 numaralı kampüs kaydını kullandık. Bu betik doğrulama
+bölümündeki görüntüleri seçer, eğitim ve TIDL kalibrasyon karelerini dışarıda tutar.
 
-Çıktı (Test Seti Biçimleri, segmentasyon):
-  test-seti/goruntuler/abra_test_NNN.jpg
-  test-seti/maskeler/abra_test_NNN.png     görüntüyle aynı boyutta, tek kanallı 8 bit, 0-7 sınıf, 255 yok say
-  test-seti/siniflar.txt                   modelin sınıf sırası
-  <kaynaklar> (varsayılan docs/test_seti_kaynaklari.csv)   her karenin veri setindeki adı, kaynağı ve lisansı
-  <kontak> (varsayılan test_seti_kontak/)  elle kontrol için küçük önizleme sayfaları (repoya konmaz)
+Betik çıktı dizinindeki goruntuler/ ve maskeler/ klasörlerini yeniden oluşturur.
+Varsayılan yollar takımın test-seti/ klasörü ve docs/test_seti_kaynaklari.csv dosyasıdır.
+Mevcut verileri korumak için ayrı yollar kullanın.
 
-Kişisel veri (şartname md. 8): OpenCV'nin yüz dedektörü (Haar, opencv ile gelir) yüz bulduğu kareleri eler.
-Dedektör her yüzü yakalamaz: repoya koymadan önce kontak sayfalarına bakıp yüz ya da plaka görünen kareleri
---cikar ile çıkarın ve betiği yeniden çalıştırın (seçim tohumla sabit, aynı kareler yeniden seçilir).
+  python3 training/veri_hazirlama/test_seti_olustur.py --veri /yol/veri_seti --cikti ornek/set --kaynaklar ornek/kaynaklar.csv
 
-Kullanım (veri setinin bulunduğu bilgisayarda, takim klasöründen):
-  python3 training/veri_hazirlama/test_seti_olustur.py --veri /yol/veri_seti
-  python3 training/veri_hazirlama/test_seti_olustur.py --veri ... --cikar sanpo_xxx,goose_yyy
-Gereken paketler: numpy, opencv-python (opencv-python-headless da olur).
+OpenCV yüz filtresinden sonra önizlemeleri kontrol edin. Gerektiğinde --cikar
+ile dışarıda kalacak karelerin adlarını virgülle ayırarak belirtin.
 """
 from __future__ import annotations
 
@@ -37,7 +29,7 @@ SINIFLAR = ["yaya_zemini", "arac_yolu", "dogal_zemin", "su_camur",
             "kaldirim_kenari_basamak", "cukur", "engel", "gokyuzu_diger"]
 LISANS = {"sanpo": "CC BY 4.0", "goose": "CC BY-SA 4.0", "rtk": "CC BY 4.0", "dnit": "CC BY 4.0",
           "kampus": "MIT (takımın kendi kaydı)"}
-# Kaynak başına kare sayısı (toplam 500). Kampüs karelerinin hepsi (20) alınır: yarışma ortamına en yakın sahne.
+# Kaynak başına örnek sayısı (toplam 500).
 VARSAYILAN_KOTA = {"kampus": 20, "dnit": 60, "rtk": 60, "goose": 150, "sanpo": 210}
 UZUN_KENAR = 1280          # daha büyük kareler bu boyuta küçültülür (maske en yakın komşu ile)
 

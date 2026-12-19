@@ -26,8 +26,7 @@ from siniflar import DNIT_BIT, DNIT_LUT, RTK_ADLAR, RTK_LUT  # noqa: E402
 RTK_ZIP, DNIT_ZIP, CIKTI = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(f"{CIKTI}/meta", exist_ok=True)
 DNIT_CUKURSUZ_ORAN = 0.15  # çukursuz karelerin yalnızca bu kadarı alınır
-# Sızıntısız val listesi (9.12.2026): RTK'nın resmî bölünmesi ardışık video karelerini train ve val'e
-# dağıtıyordu; DNIT'te de gruplama yanlış alanla yapılmıştı. Ayrıntı dosyanın içinde.
+# Doğrulama ayrımı RTK için kare bloklarına, DNIT için yol kesitlerine dayanır.
 _BOL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rtk_dnit_val.json")))
 VAL = set(_BOL["val"])
 TAMPON = set(_BOL.get("cikarilan_tampon", []))  # val kesitinden olup train'e düşen, çıkarılan kareler

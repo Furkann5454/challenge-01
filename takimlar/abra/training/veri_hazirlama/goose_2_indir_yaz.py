@@ -20,8 +20,7 @@ URL = {s: f"https://goose-dataset.de/storage/goose_2d_{s}.zip" for s in ("train"
 KAYIT = f"{CIKTI}/meta/kayitlar_goose.jsonl"
 os.makedirs(f"{CIKTI}/meta", exist_ok=True)
 LUT, _ = goose_lut(open(f"{KOK}/goose/label_mapping.csv").read().splitlines()[1:])
-# Resmî GOOSE val'i train sekanslarının son kareleri (sızıntı). Bunun yerine bütün sekanslar
-# val'e ayrılır (kullanıcı onayı 9.12.2026). Okuma için hâlâ resmî zip (r["bolum"]) kullanılır.
+# Doğrulama için tam sekanslar ayırıyoruz. r["bolum"] kaynak ZIP dosyasını belirtir.
 VAL_SEKANS = {
     "2022-11-29_campus_rain_2", "2022-10-14_hohenbrunn_feldwege_waldwege",
     "2023-05-17_neubiberg_sunny", "2022-09-21_garching_uebungsplatz_2",

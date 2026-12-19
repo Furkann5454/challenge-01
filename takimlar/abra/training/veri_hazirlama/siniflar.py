@@ -3,8 +3,7 @@
   0 yaya_zemini  1 arac_yolu  2 dogal_zemin  3 su_camur  4 kaldirim_kenari_basamak
   5 cukur  6 engel  7 gokyuzu_diger  255 belirsiz
 
-Kurallar: engel = yerden yükselen her şey (uzaklığı fark etmez); gokyuzu_diger = gökyüzü.
-Ayrıntı ve gerekçeler: PLAN.md (B ve C bölümleri).
+Yerden yükselen nesneler engel sınıfına girer. Gökyüzü için gokyuzu_diger kullanılır.
 """
 import numpy as np
 
@@ -49,7 +48,7 @@ SANPO = {
 
 # ---------------- GOOSE (64 sınıf, goose_label_mapping.csv) ----------------
 GOOSE = {
-    # 0 yaya zemini (v2, 10.12.2026 kullanıcı kararı: taş/parke döşeli zemin = yaya yolu, asfalt = araç yolu)
+    # 0 yaya zemini (taş ve parke döşeli yüzeyler dahil)
     "sidewalk": 0, "bikeway": 0, "cobble": 0,
     # 1 araç yolu
     "asphalt": 1, "pedestrian_crossing": 1, "road_marking": 1,
@@ -82,10 +81,10 @@ RTK_ADLAR = ["background", "roadAsphalt", "roadPaved", "roadUnpaved", "roadMarki
              "waterPuddle", "pothole", "craks"]
 RTK = {
     "background": 255,  # T4: yol dışı etiketlenmemiş
-    "roadPaved": 0,  # v2, 10.12.2026 kullanıcı kararı: taş döşeli yol = yaya yolu
+    "roadPaved": 0,
     "roadAsphalt": 1, "roadMarking": 1, "speedBump": 1, "catsEye": 1,
     "manholeCover": 1, "patchs": 1, "craks": 1,
-    "roadUnpaved": 2,  # toprak yol: yüzey türü öncelikli (kullanıcı onayı 9.12.2026)
+    "roadUnpaved": 2,  # Toprak yollar doğal zemin sınıfına girer.
     "waterPuddle": 3,
     "pothole": 5,
     "stormDrain": 255,  # T6: tanımı belirsiz
