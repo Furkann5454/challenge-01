@@ -5,7 +5,7 @@ Bu klasördeki görüntüler ve etiketler aşağıdaki açık veri setlerinden a
 | Kaynak | Lisans | Ne alındı | Bağlantı |
 |---|---|---|---|
 | SANPO (Google Research) | CC BY 4.0 | sanpo-real, yalnızca `HUMAN_ANNOTATED` kareler, sol kamera, RGB + segmentasyon + derinlik (`depth_maps`) | https://github.com/google-research-datasets/sanpo_dataset |
-| GOOSE (Fraunhofer IOSB, UniBw München, Uni Koblenz) | CC BY-SA 4.0 | goose_2d train/val, `vis` görüntü + `labelids`, seçilmiş 4.154 kare. Train/val bölünmesi sekans bazında yeniden yapıldı. | https://goose-dataset.de |
+| GOOSE (Fraunhofer IOSB, UniBw München, Uni Koblenz) | CC BY-SA 4.0 | goose_2d train/val, `vis` görüntü + `labelids`, seçilmiş 4.150 kare. Train/val bölünmesi sekans bazında yeniden yapıldı. | https://goose-dataset.de |
 | RTK – Road Traversing Knowledge (UFSC/LAPIX) | CC BY 4.0 | tüm görüntü + etiketler | https://data.mendeley.com/datasets/hssswvmjwf |
 | Cracks and Potholes in Road Images (Passos ve ark., DNIT görüntüleri) | CC BY 4.0 | RAW görüntü + LANE, CRACK ve POTHOLE maskeleri (çukurlu karelerin hepsi, çukursuzların %15'i) | https://data.mendeley.com/datasets/t576ydh9v8 |
 | KAMPUS (ekibin kendi kayıtları, Sürüm 4) | MIT | `kayit_15-53-25` kaydından 93, `Arducam_123500` kaydından 100 olmak üzere toplam 193 kare. Ekip bunların 153’ünü eğitim, 40’ını doğrulama için ayırdı. Model ön etiketleri CVAT’ta gözden geçirildi. | – |

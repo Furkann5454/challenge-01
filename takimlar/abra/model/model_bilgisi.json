@@ -47,7 +47,7 @@
     "Resize": 5,
     "ArgMax": 1
   },
-  "onnx_kaynagi": "Sude/model/model_v04.onnx",
+  "onnx_kaynagi": "model/model_v04.onnx",
   "ad": "ABRA · Zemin Gözü v04",
   "kaynak_sha256": "2f82243b2cf10a1ae495fa81e4cf79f8565cf0400498993efbd7713c6b066943",
   "degerlendirme": {
@@ -56,12 +56,12 @@
     "kampus_miou": 0.7875727267110992,
     "derinlik_absrel": 0.18891205253566892,
     "derinlik_delta1": 0.7446556367968146,
-    "kaynak": "Sude/model/degerlendirme.json (ZeminGozu_Veriseti_4)"
+    "kaynak": "training/sonuclar_v04/degerlendirme.json (ZeminGozu_Veriseti_4)"
   },
   "tidl": {
     "bit": 16,
     "araclar": "TI TIDL 11_00_06_00 · AM67A / J722S",
-    "kalibrasyon": "12 örnek görüntü, 5 tekrar (Furkan/tidl-derleme/derle.py ayarları)",
+    "kalibrasyon": "12 örnek görüntü, 5 tekrar (training/tidl_derleme/derle.py ayarları)",
     "float_modele_gore": {
       "piksel_uyusmasi": 0.997289530436198,
       "derinlik_korelasyonu": 0.999390549764971,
