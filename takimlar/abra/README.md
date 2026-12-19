@@ -104,7 +104,7 @@ Aynı kartta, aynı 10 görüntüde `src/degerlendir.py` ile ölçüm (kartın b
 
 ## Demo videosu
 
-Bağlantı teslimden önce buraya eklenecek (YouTube, liste dışı).
+[Engelsiz Rota demo videosunu YouTube’da izle](https://youtu.be/ghsB0J6LktA)
 
 Videoda kartın kendi kaydettiği 4 panelli görüntü (kamera + rota, segmentasyon, 2B harita + DWA yayları, IMU/telemetri) ve aynı anların işlenmemiş kamera görüntüsü yan yana, kesintisiz ve kurgusuz gösterilir. Çekim, eğitim ve test setinde bulunmayan bir günde ve güzergâhta, kartın kendi kamerasıyla canlı yapıldı. Böylece test setinin başarımda avantaj yaratmadığı görülür. Videodaki görüntüyü üreten kod `src/kart_dwa_otonom.py`'dir.
 
